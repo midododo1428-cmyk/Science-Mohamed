@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>معمل علوم محمد</title>
+<meta name="claude:search" content="Interactive science revision quiz for third preparatory grade, first term, in simple English with Arabic help. The student picks a topic tile from a periodic-table style board, then answers choose, match and fill-in-the-blank questions, with applause for right answers and a Why box for mistakes. It tracks weak areas and makes a report. Purple and gold look.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#190a26);--ink:light-dark(#22102f,#f6eefc);--soft:light-dark(#5d4c6b,#c9b8d8);--card:light-dark(#f6f0fa,#2a143c);--line:light-dark(#d9c9e6,#4d3463);--pur:#4b1173;--key:light-dark(#8a1fc4,#ffcf4a);--gold:#ffc629;--ok:light-dark(#0f7a3d,#5fdc92);--okbg:light-dark(#e2f6e9,#123824);--no:light-dark(#b34700,#ffb27a);--nobg:light-dark(#fff0e2,#43260f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Readex Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2{line-height:1.2}
+button{font:inherit;color:inherit;cursor:pointer;border:0;min-height:44px}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+.w{max-width:1080px;margin:auto;padding-inline:18px}
+.ar{direction:rtl;text-align:right}
+b{color:var(--key);font-weight:700}
+.go{background:var(--gold);color:#2b0b42;font-weight:700;border-radius:14px;padding:12px 26px;font-size:18px}
+.go:disabled{opacity:.4;cursor:default}
+.alt{background:transparent;border:2px solid var(--line);border-radius:14px;padding:9px 18px;font-weight:600}
+sub,sup{font-size:.7em;line-height:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--pur);color:#fff}
+.top .w{display:flex;align-items:center;gap:10px;padding-block:10px}
+.top button{background:#ffffff1f;border-radius:12px;padding:6px 14px;font-size:15px;font-weight:600}
+.top button[aria-pressed=true]{background:var(--gold);color:#2b0b42}
+.top .sp{flex:1}
+</style>
+<header class="top"><div class="w">
+  <button id="home">الرئيسية</button><span class="sp"></span>
+  <button id="tAr" aria-pressed="true">ترجمة عربي</button>
+  <button id="tSnd" aria-pressed="true">الصوت</button>
+</div></header>
+<style>
+.hero{background:var(--pur);color:#fff;padding:14px 0 30px}
+.hero h1{font-size:clamp(32px,6vw,48px);font-weight:700}
+.hero .sub{color:#e9d9f5;margin:6px 0 18px;font-size:18px}
+.bar{height:14px;border-radius:9px;background:#ffffff2b;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);border-radius:9px;transition:width .5s}
+.hrow{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.hrow p{flex:1 1 200px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:-1px;padding-block:22px}
+.tile{position:relative;overflow:hidden;color:#fff;border-radius:6px;padding:12px 14px;text-align:start;aspect-ratio:1/1.02;display:flex;flex-direction:column;transition:transform .15s}
+.tile:hover{transform:translateY(-3px)}
+.tile i{position:absolute;inset:auto 0 0;background:#ffffff3a;transition:height .6s}
+.tile *{position:relative}.tile i{position:absolute}
+.tile .n{display:flex;justify-content:space-between;font-weight:600;font-size:15px}
+.tile .s{font-size:clamp(44px,8vw,76px);font-weight:700;line-height:1;margin:auto 0 4px}
+.tile .e{font-weight:600;line-height:1.25}.tile .a{font-size:14px;line-height:1.4}
+.extra{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:30px}
+.extra button{background:var(--card);border-radius:14px;padding:16px 18px;text-align:right;direction:rtl}
+.extra strong{display:block;font-size:19px}.extra span{color:var(--soft);font-size:15px}
+.models{background:var(--card);padding:26px 0 30px}
+.models h2{font-size:24px;margin-bottom:4px}.models p{color:var(--soft)}
+.mg{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;margin-top:14px}
+.mg button{background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:8px 4px;font-weight:700;font-size:22px;line-height:1.2}
+.mg small{display:block;font-size:13px;font-weight:500;color:var(--soft)}
+@media(max-width:720px){.tiles{grid-template-columns:1fr 1fr}.extra{grid-template-columns:1fr}.mg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<main id="vHome">
+  <section class="hero"><div class="w">
+    <h1 class="ar">معمل علوم محمد</h1>
+    <p class="sub ar">كل سؤال صح بيملا مربع. واللي تغلط فيه هنفهمه سوا.</p>
+    <div class="bar"><i id="hBar"></i></div>
+    <div class="hrow ar"><p id="hTxt"></p><button class="go" id="smart"></button></div>
+  </div></section>
+  <div class="w"><div class="tiles" id="tiles"></div>
+  <div class="extra">
+    <button id="bMis"><strong>كراسة أخطائي</strong><span id="misN"></span></button>
+    <button id="bWhy"><strong>أسئلة Why (علل)</strong><span>تدريب على Give reasons بس</span></button>
+    <button id="bRep"><strong>تقرير نقاط الضعف</strong><span>أشتغل على إيه؟</span></button>
+  </div></div>
+  <section class="models"><div class="w">
+    <h2 class="ar">النماذج الاسترشادية</h2><p class="ar">اتدرب على أسئلة نموذج واحد. السؤال اللي حليته في درس بيتحسب هنا كمان.</p>
+    <div class="mg" id="mg"></div>
+  </div></section>
+</main>
+<style>
+.pg{padding-block:24px 40px}
+.lh{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+.lh .sq{color:#fff;border-radius:6px;width:84px;height:84px;flex:none;display:grid;place-items:center;font-size:42px;font-weight:700}
+.lh h2{font-size:30px}
+.facts{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px}
+.facts li{background:var(--card);border-radius:14px;padding:14px 18px;display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:center;font-size:19px}
+.facts .no,.qn{font-weight:700;color:var(--no);font-size:24px}
+.facts .ar{grid-column:2;color:var(--soft);font-size:16px}
+.say{background:var(--pur);color:#fff;border-radius:50%;width:46px;height:46px;flex:none;display:grid;place-items:center;padding:0}
+.say svg{width:22px;height:22px}
+</style>
+<main id="vLearn" class="w pg" hidden></main>
+<style>
+#vQuiz{max-width:780px}
+.dots{display:flex;gap:6px;margin-bottom:18px}.dots i{flex:1;height:10px;border-radius:6px;background:var(--line)}.dots .g{background:var(--ok)}.dots .r{background:var(--no)}.dots .c{background:var(--gold)}
+.meta{display:flex;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-bottom:8px}
+.meta .k{background:var(--gold);color:#2b0b42;font-weight:700;border-radius:8px;padding:2px 12px}
+.qq{display:flex;gap:14px;align-items:flex-start}.qq .tx{flex:1}
+.qq h2{font-size:clamp(21px,3.6vw,26px);font-weight:500;line-height:1.5}
+.qar{color:var(--soft);margin-top:6px;font-size:18px}
+.fig{margin:16px auto 0;max-width:440px}.fig svg{width:100%;display:block}
+.pun{border-collapse:collapse;margin:auto;font-size:22px;font-weight:600}.pun td,.pun th{border:2px solid var(--line);width:74px;height:56px;text-align:center}.pun th{background:var(--card);color:var(--key)}.pun th:first-child:empty{background:none}
+.ops{display:grid;gap:10px;margin:20px 0}
+.op{display:flex;gap:14px;align-items:center;text-align:start;background:var(--card);border:3px solid transparent;border-radius:14px;padding:12px 16px;font-size:19px;line-height:1.4}
+.op .l{font-weight:700;color:var(--no);font-size:21px}.op small{display:block;color:var(--soft);font-size:15px;direction:rtl;text-align:left}
+.op[aria-pressed=true]{border-color:var(--gold)}
+.op.off{opacity:.28}.op.good{background:var(--okbg);border-color:var(--ok)}.op.bad{background:var(--nobg);border-color:var(--no)}
+.blank{display:inline-block;min-width:96px;min-height:42px;border:0;border-bottom:3px solid var(--key);background:var(--card);border-radius:8px 8px 0 0;padding:2px 12px;font-weight:700;vertical-align:middle;margin:3px}
+.blank.good{background:var(--okbg);border-color:var(--ok)}.blank.bad{background:var(--nobg);border-color:var(--no)}
+.bank{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.wd{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 18px;font-size:19px;font-weight:600}.wd:disabled{opacity:.25}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:20px 0}
+.mt>div{display:grid;gap:10px;align-content:start;grid-auto-rows:1fr}
+.mi{background:var(--card);border:3px solid transparent;border-radius:14px;padding:10px 12px;text-align:start;font-size:17px;line-height:1.35;display:flex;gap:10px;align-items:center;min-height:70px}
+.mi .t{flex:none;width:30px;height:30px;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;font-weight:700;font-size:16px}
+.mi.sel{border-color:var(--gold)}.mi .t.p{border:0;color:#fff}
+.mi.good{border-color:var(--ok)}.mi.bad{border-color:var(--no)}
+.act{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.yes{background:var(--okbg);border-radius:18px;padding:18px 20px;margin-top:6px;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:center}
+.yes .star{width:64px;animation:pop .5s cubic-bezier(.3,1.8,.5,1)}
+.yes h3{font-size:24px;color:var(--ok)}.yes .full{grid-column:1/-1}
+@keyframes pop{from{transform:scale(0) rotate(-90deg)}}
+dialog{border:0;border-radius:20px;padding:0;max-width:620px;width:calc(100% - 24px);background:var(--bg);color:var(--ink);max-height:92dvh}
+dialog::backdrop{background:#1c0530b8}
+.wh{background:var(--gold);color:#2b0b42;padding:14px 22px}.wh h2{font-size:27px}
+.wb{padding:16px 22px 22px;display:grid;gap:12px}
+.wb .row{border-radius:14px;padding:10px 16px}.wb .you{background:var(--nobg)}.wb .rt{background:var(--okbg)}
+.wb .row span{display:block;font-size:14px;color:var(--soft)}.wb .row strong{font-size:19px;font-weight:600}
+.wb .why{font-size:20px;display:flex;gap:14px;align-items:flex-start}.wb .why div{flex:1}
+.wb .why .ar{color:var(--soft);font-size:17px;margin-top:4px}
+.tip{border:2px dashed var(--key);border-radius:14px;padding:10px 16px;font-weight:600}
+@media(max-width:520px){.mi{font-size:15px;padding:8px}.mt{gap:10px}.act .go{flex:1}}
+</style>
+<main id="vQuiz" class="w pg" hidden></main>
+<dialog id="dlg" aria-labelledby="dT"></dialog>
+<style>
+.big{font-size:clamp(56px,14vw,96px);font-weight:700;line-height:1;color:var(--key)}
+.rl{display:grid;gap:12px;margin:16px 0 28px}
+.rr{display:grid;grid-template-columns:minmax(0,190px) 1fr 104px;gap:14px;align-items:center;direction:rtl}
+.rr .b{height:20px;background:var(--card);border-radius:6px;overflow:hidden}.rr .b i{display:block;height:100%;border-radius:6px}
+.rr em{font-style:normal;font-weight:600;font-size:15px}
+.rep h2{font-size:26px;margin:0 0 4px}.rep>p{color:var(--soft)}
+.focus{background:var(--gold);color:#2b0b42;border-radius:18px;padding:18px 22px;margin:18px 0 28px;font-size:18px}
+.focus h2{margin-bottom:6px}
+.les{padding:0 20px 0 0;margin:12px 0 26px;display:grid;gap:8px}
+@media(max-width:560px){.rr{grid-template-columns:1fr auto}.rr .b{grid-column:1/-1;grid-row:2}}
+footer{padding:26px 18px 34px;text-align:center}footer img{width:min(420px,86%);height:auto}
+</style>
+<main id="vEnd" class="w pg" hidden></main>
+<main id="vRep" class="w pg rep" hidden></main>
+<footer><img src="badge.webp" width="900" height="311" alt="Prepared by M.D."></footer>
+<script src="questions.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), KEY = 'mohamed-science-v1';
+const COL = { re:'#b3174f', co:'#c2410c', sm:'#4b5563', el:'#1558a6', ma:'#8e24aa', ge:'#0b7285', ev:'#2b7a35', fo:'#8a5a0a' };
+const T = Object.fromEntries(TOPICS.map(t => [t.id, t])), BY = Object.fromEntries(Q.map(q => [q.id, q]));
+const KIND = { c:'Choose · اختار', m:'Match · وصّل', f:'Fill in the blank · كمّل', y:'Why? · علّل' };
+const kindOf = q => q.y ? 'y' : q.t;
+const PRAISE = [['Excellent!','ممتاز يا محمد!'],['You got it!','جبتها صح!'],['Brilliant!','عبقري!'],['Well done!','برافو عليك!'],['That’s right!','صح، كمّل كده!']];
+const TRY = [['Good try! Let’s learn it.','محاولة حلوة! تعالى نفهمها'],['Almost! Look here.','قربت! بص هنا'],['No problem. Mistakes teach us.','ولا يهمك، بالغلط بنتعلم']];
+
+/* ---- saved progress: q[id] = {t tries, r right first time, s state, h hints, a time}; s: 1 right, 2 fixed, -1 to review ---- */
+let S = { q:{}, ar:true, snd:true };
+try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY) || '{}') } } catch {}
+let doc = null, tm;
+const clean = o => { const r = {}; for (const k in o || {}) if (BY[k]) { const v = o[k]; r[k] = { t:+v.t||0, r:+v.r||0, s:+v.s||0, h:+v.h||0, a:+v.a||0 } } return r };
+S.q = clean(S.q);
+const push = () => { if (doc) doc.set({ q:S.q }).catch(() => {}) };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)) } catch {} clearTimeout(tm); tm = setTimeout(push, 800) };
+(async () => { try {
+  const db = await window.claude?.use?.('db'); if (!db) return;
+  const d = db.doc('progress/mohamed'), sn = await d.get();
+  if (sn.exists) { const o = clean(sn.data().q); for (const k in o) if (!S.q[k] || o[k].a > S.q[k].a) S.q[k] = o[k] }
+  else if (sn.metadata?.fromCache) return;
+  doc = d; save(); if (!$('vHome').hidden) home();
+} catch {} })();
+
+/* ---- text ---- */
+const SUB = '₀₁₂₃₄₅₆₇₈₉', SUP = { '²⁺':'2+', '⁻':'−', '²':'2' };
+const fx = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')
+  .replace(/[₀-₉]+/g, m => '<sub>' + [...m].map(c => SUB.indexOf(c)).join('') + '</sub>').replace(/²⁺|⁻|²/g, m => '<sup>' + SUP[m] + '</sup>');
+const en = o => o.split('|')[0], ara = o => o.split('|')[1] || '';
+const shuf = a => { a = [...a]; for (let i = a.length; i > 1;) { const j = Math.random() * i-- | 0; [a[i], a[j]] = [a[j], a[i]] } return a };
+const pick = a => a[Math.random() * a.length | 0];
+const arHtml = (s, c = '') => S.ar && s ? `<p class="ar ${c}">${fx(s)}</p>` : '';
+
+/* ---- sound ---- */
+const clap = new Audio('snd/clap.mp3'), oops = new Audio('snd/oops.mp3'); clap.preload = oops.preload = 'auto'; clap.volume = .75; oops.volume = .4;
+const hush = () => { for (const a of [clap, oops]) { a.pause(); a.currentTime = 0 } try { speechSynthesis.cancel() } catch {} };
+const play = a => { hush(); if (S.snd) a.play().catch(() => {}) };
+const canSay = 'speechSynthesis' in window;
+const say = s => { hush(); const u = new SpeechSynthesisUtterance(s.replace(/\*\*/g,'').replace(/[₀-₉]/g, c => SUB.indexOf(c)).replace(/→/g,' gives ').replace(/Ω/g,' ohms').replace(/×/g,' times ').replace(/÷/g,' divided by ').replace(/_+/g,' blank ')); u.lang = 'en-US'; u.rate = .82; speechSynthesis.speak(u) };
+const sayBtn = s => canSay ? `<button class="say" data-say="${s.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" aria-label="Listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/></svg></button>` : '';
+document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) say(b.dataset.say) });
+
+/* ---- figures from the sheet ---- */
+const pun = (a, b, v) => `<table class="pun"><tr><th></th>${a.map(x => `<th>${x}</th>`).join('')}</tr>${b.map((x, i) => `<tr><th>${x}</th><td>${v[i*2]}</td><td>${v[i*2+1]}</td></tr>`).join('')}</table>`;
+const cell = (x, y, l) => `<path d="M${x-7} ${y-16}v32" stroke="#d92d20" stroke-width="4"/><path d="M${x+7} ${y-9}v18" stroke-width="6"/><text x="${x-18}" y="${y-12}">+</text><text x="${x+18}" y="${y-12}">−</text><text x="${x}" y="${y+36}">${l}</text>`;
+const svg = (h, s) => `<svg viewBox="0 0 440 ${h}" fill="none" stroke="currentColor" stroke-width="2.5" font-size="16" font-weight="600" text-anchor="middle"><style>text{fill:currentColor;stroke:none}</style>${s}</svg>`;
+const zig = y => `<path d="M70 ${y}h110l8-9 14 18 14-18 14 18 14-18 14 18 8-9h104"/>`;
+const FIG = {
+  three: svg(200, `<path d="M70 176V44h75M159 44h102M275 44h95v132"/>${cell(152,44,'3 V')}${cell(268,44,'3 V')}${zig(112)}${zig(144)}${zig(176)}<circle cx="370" cy="78" r="17" fill="#ffc629"/><text x="370" y="84" style="fill:#2b0b42">A</text><text x="408" y="84">2 A</text>`),
+  ammeter: svg(190, `<path d="M90 160V44h123M227 44h123v116H90"/>${cell(220,44,'Cell')}<circle cx="350" cy="102" r="21" fill="#ffc629"/><text x="350" y="108" style="fill:#2b0b42">Y</text><circle cx="220" cy="160" r="18" fill="var(--bg)"/><path d="M207 147l26 26M233 147l-26 26"/><text x="272" y="150">Lamp</text>`),
+  ohm: svg(240, `<path d="M80 20v180h310"/><path d="M80 200L370 40" stroke="var(--key)" stroke-width="4"/><path d="M200 200v-66H80M320 200V68H80" stroke-dasharray="5 5" stroke-width="1.5"/><circle cx="200" cy="134" r="6" fill="currentColor"/><circle cx="320" cy="68" r="6" fill="currentColor"/><text x="60" y="140">2</text><text x="60" y="74">4</text><text x="66" y="218">0</text><text x="200" y="222">8</text><text x="320" y="222">16</text><text x="48" y="26">I (A)</text><text x="388" y="222">V (V)</text>`),
+  growth: svg(240, `<path d="M70 16v190h330"/><path d="M70 192C150 190 165 160 205 105S270 52 310 48H395" stroke="var(--key)" stroke-width="4"/><path d="M70 48h325M137 180v26M215 92v114M312 48v158" stroke-dasharray="5 5" stroke-width="1.5"/><g fill="currentColor"><circle cx="137" cy="177" r="6"/><circle cx="215" cy="92" r="6"/><circle cx="312" cy="48" r="6"/></g><text x="126" y="164" font-size="20">X</text><text x="200" y="84" font-size="20">Y</text><text x="312" y="34" font-size="20">Z</text><text x="170" y="40">Carrying capacity</text><text x="235" y="228">Time</text><text transform="translate(48 112) rotate(-90)">Number of rabbits</text>`),
+  aa: pun(['A','a'], ['A','a'], ['?','?','?','?']), yy: pun(['Y','y'], ['y','y'], ['?','?','?','?']), tt: pun(['T','t'], ['T','t'], ['TT','?','?','tt'])
+};
+
+/* ---- navigation ---- */
+const show = v => { hush(); for (const i of ['vHome','vLearn','vQuiz','vEnd','vRep']) $(i).hidden = i !== v; scrollTo(0, 0) };
+const st = q => S.q[q.id]?.s || 0, done = l => l.filter(q => st(q) > 0).length;
+const ofT = id => Q.filter(q => q.g === id), ofM = n => Q.filter(q => q.m.some(r => r.startsWith(n + '.')));
+const score = l => { let t = 0, r = 0, n = 0; for (const q of l) { const s = S.q[q.id]; if (s?.t) { t += s.t; r += s.r; n++ } } return { t, c: n, p: t ? Math.round(r / t * 100) : null } };
+function home() {
+  const d = done(Q), mis = Q.filter(q => st(q) < 0).length, any = Object.keys(S.q).length;
+  $('hBar').style.width = d / Q.length * 100 + '%';
+  $('hTxt').textContent = `خلصت ${d} من ${Q.length} سؤال`;
+  $('smart').textContent = any ? 'كمّل التدريب' : 'ابدأ أول 8 أسئلة';
+  $('tiles').innerHTML = TOPICS.map((t, i) => { const l = ofT(t.id), n = done(l); return `<button class="tile" data-t="${t.id}" style="background:${COL[t.id]}"><i style="height:${n / l.length * 100}%"></i><span class="n"><span>${i + 1}</span><span>${n}/${l.length}</span></span><span class="s">${t.sym}</span><span class="e">${t.en}</span><span class="a" dir="rtl">${t.ar}</span></button>` }).join('');
+  $('misN').textContent = mis ? `${mis} سؤال مستنيين تصلحهم` : 'مفيش أخطاء مستنياك';
+  $('mg').innerHTML = [1,2,3,4,5,6,7,8,9].map(n => { const l = ofM(n); return `<button data-m="${n}" aria-label="Model ${n}">${n}<small>${done(l)}/${l.length}</small></button>` }).join('');
+  show('vHome');
+}
+$('home').onclick = home;
+$('tiles').onclick = e => { const b = e.target.closest('[data-t]'); if (b) learn(b.dataset.t) };
+$('mg').onclick = e => { const b = e.target.closest('[data-m]'); if (b) { const n = +b.dataset.m; start(ofM(n), () => start(ofM(n))) } };
+$('smart').onclick = () => { const f = () => start(smartList(), f, true); f() };
+$('bWhy').onclick = () => start(Q.filter(q => q.y));
+$('bMis').onclick = () => { const l = Q.filter(q => st(q) < 0); l.length ? start(l) : report() };
+$('bRep').onclick = () => report();
+const tog = (id, k) => { const b = $(id), p = () => b.setAttribute('aria-pressed', S[k]); p(); b.onclick = () => { S[k] = !S[k]; p(); save(); if (k === 'snd') { if (!S.snd) hush() } else if (!$('vQuiz').hidden) draw(); else if (!$('vLearn').hidden) learn(cur) } };
+tog('tAr', 'ar'); tog('tSnd', 'snd');
+
+let cur;
+function learn(id) {
+  cur = id; const t = T[id];
+  $('vLearn').innerHTML = `<div class="lh"><span class="sq" style="background:${COL[id]}">${t.sym}</span><div><h2>${t.en}</h2><p class="ar" style="text-align:left">${t.ar}</p></div></div>
+  <p class="ar" style="margin-bottom:12px;font-size:18px">اقرا دول الأول، دول أهم حاجة في الدرس:</p>
+  <ol class="facts">${t.learn.map((f, i) => `<li><span class="no">${i + 1}</span><span>${fx(f[0])}</span>${sayBtn(f[0])}${S.ar ? `<span class="ar">${f[1]}</span>` : ''}</li>`).join('')}</ol>
+  <button class="go" id="lGo">Start · يلا نبدأ</button>`;
+  $('lGo').onclick = () => { const f = () => start(ofT(id), f); f() };
+  show('vLearn');
+}
+
+/* ---- session: 8 questions, mistakes come back later ---- */
+const rank = q => ({ '-1':0, 0:1, 2:2, 1:3 })[st(q)];
+const smartList = () => { const w = {}; for (const t of TOPICS) w[t.id] = score(ofT(t.id)).p ?? 70; return shuf(Q).sort((a, b) => rank(a) - rank(b) || w[a.g] - w[b.g]) };
+let R, U;
+function start(list, again, sorted) {
+  const l = sorted ? list : [...list].sort((a, b) => rank(a) - rank(b) || (S.q[a.id]?.a || 0) - (S.q[b.id]?.a || 0));
+  R = { list: l.slice(0, 8).map(q => ({ q, n: 0 })), i: 0, res: [], wrong: [], again: again || (() => start(list)) };
+  ask(); show('vQuiz');
+}
+function ask() {
+  const q = R.list[R.i].q; U = { q, done: false, sel: null, off: new Set(), hint: 0 };
+  if (q.t === 'c') U.ops = shuf(q.d);
+  if (q.t === 'f') { U.ans = [...q.q.matchAll(/\[(.+?)\]/g)].map(m => m[1]); U.put = U.ans.map(() => null); U.bank = shuf([...U.ans, ...q.d]) }
+  if (q.t === 'm') { U.right = shuf(q.d.map((_, i) => i)); U.pair = q.d.map(() => null); U.sel = 0 }
+  draw();
+}
+const plain = q => q.q.replace(/\[(.+?)\]/g, '____');
+const PC = ['#8e24aa','#1558a6','#c2410c','#0b7285'];
+function draw() {
+  const { q } = U, back = R.list[R.i].n, n = q.m.length, D = U.done;
+  let body = '', title = fx(q.q), ready;
+  if (q.t === 'c') {
+    ready = U.sel !== null;
+    body = `<div class="ops">${U.ops.map((o, i) => { const c = D ? (o === q.d[0] ? 'good' : i === U.sel ? 'bad' : '') : U.off.has(i) ? 'off' : ''; return `<button class="op ${c}" data-o="${i}" aria-pressed="${U.sel === i}" ${D || U.off.has(i) ? 'disabled' : ''}><span class="l">${'ABCD'[i]}</span><span>${fx(en(o))}${S.ar && ara(o) ? `<small>${ara(o)}</small>` : ''}</span></button>` }).join('')}</div>`;
+  }
+  if (q.t === 'f') {
+    ready = U.put.every(x => x !== null); let k = 0;
+    title = q.q.split(/(\[.+?\])/).map(p => { if (p[0] !== '[') return fx(p); const i = k++, v = U.put[i] === null ? '' : U.bank[U.put[i]]; return `<button class="blank ${D ? (v === U.ans[i] ? 'good' : 'bad') : ''}" data-b="${i}" ${D ? 'disabled' : ''} aria-label="Blank ${i + 1}">${v ? fx(v) : '&nbsp;'}</button>` }).join('');
+    body = `<div class="bank">${U.bank.map((w, i) => `<button class="wd" data-w="${i}" ${D || U.put.includes(i) || U.off.has(i) ? 'disabled' : ''}>${fx(w)}</button>`).join('')}</div>`;
+  }
+  if (q.t === 'm') {
+    ready = U.pair.every(x => x !== null);
+    const tag = i => i === null || i < 0 ? '<span class="t"></span>' : `<span class="t p" style="background:${PC[i]}">${i + 1}</span>`;
+    body = `<div class="mt"><div>${q.d.map((p, i) => `<button class="mi ${!D && U.sel === i ? 'sel' : ''} ${D ? (U.pair[i] === i ? 'good' : 'bad') : ''}" data-l="${i}" ${D ? 'disabled' : ''}>${tag(i)}<span>${fx(p[0])}</span></button>`).join('')}</div><div>${U.right.map(r => `<button class="mi" data-r="${r}" ${D ? 'disabled' : ''}>${tag(U.pair.indexOf(r))}<span>${fx(q.d[r][1])}</span></button>`).join('')}</div></div>`;
+  }
+  $('vQuiz').innerHTML = `<div class="dots">${R.list.map((x, i) => `<i class="${i === R.i && !D ? 'c' : R.res[i] === undefined ? '' : R.res[i] ? 'g' : 'r'}"></i>`).join('')}</div>
+  <div class="meta"><span class="k">${KIND[kindOf(q)]}</span><span>${T[q.g].en}</span>${n > 1 ? `<span dir="rtl">جه في ${n === 2 ? 'نموذجين' : n + ' نماذج'}</span>` : ''}${back ? '<span dir="rtl">سؤال راجع عشان نثبته</span>' : ''}</div>
+  <div class="qq"><span class="qn">${R.i + 1}</span><div class="tx"><h2>${title}</h2>${arHtml(q.ar, 'qar')}</div>${sayBtn(plain(q))}</div>
+  ${q.f ? `<div class="fig">${FIG[q.f]}</div>` : ''}${q.t === 'm' && !D ? arHtml('دوس على كارت من الشمال وبعدين اللي يناسبه من اليمين') : ''}${q.t === 'f' && !D ? arHtml('دوس على الكلمة عشان تروح مكانها. دوس عليها في الجملة عشان ترجع') : ''}${body}
+  <div id="after">${D ? '' : `<div class="act"><button class="go" id="chk" ${ready ? '' : 'disabled'}>Check · جاوب</button>${U.hint ? '' : '<button class="alt" id="hint">Help me · ساعدني</button>'}</div>`}</div>`;
+  if (D) after(); else { $('chk').onclick = check; if ($('hint')) $('hint').onclick = hint }
+}
+$('vQuiz').addEventListener('click', e => {
+  if (!U || U.done) return; const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.o) U.sel = +d.o;
+  else if (d.w) { const i = U.put.indexOf(null); if (i < 0) return; U.put[i] = +d.w }
+  else if (d.b) U.put[+d.b] = null;
+  else if (d.l) { U.sel = +d.l; U.pair[U.sel] = null }
+  else if (d.r) { const r = +d.r, o = U.pair.indexOf(r); if (o >= 0) U.pair[o] = null; if (U.sel === null) U.sel = U.pair.indexOf(null); U.pair[U.sel] = r; const nx = U.pair.indexOf(null); U.sel = nx < 0 ? null : nx }
+  else return;
+  draw();
+});
+function hint() {
+  const { q } = U; U.hint = 1;
+  if (q.t === 'c') { shuf(U.ops.map((_, i) => i).filter(i => U.ops[i] !== q.d[0])).slice(0, 2).forEach(i => { U.off.add(i); if (U.sel === i) U.sel = null }) }
+  if (q.t === 'f') U.bank.forEach((w, i) => { if (q.d.includes(w)) { U.off.add(i); U.put = U.put.map(p => p === i ? null : p) } });
+  if (q.t === 'm') { const o = U.pair.indexOf(0); if (o > 0) U.pair[o] = null; U.pair[0] = 0; const nx = U.pair.indexOf(null); U.sel = nx < 0 ? null : nx }
+  draw();
+}
+function check() {
+  const { q } = U, it = R.list[R.i];
+  U.ok = q.t === 'c' ? U.ops[U.sel] === q.d[0] : q.t === 'f' ? U.put.every((p, i) => U.bank[p] === U.ans[i]) : U.pair.every((r, i) => r === i);
+  U.done = true; R.res[R.i] = U.ok; U.msg = pick(U.ok ? PRAISE : TRY);
+  const s = S.q[q.id] || (S.q[q.id] = { t:0, r:0, s:0, h:0, a:0 }); s.a = Date.now(); s.h += U.hint;
+  if (!it.n) { s.t++; if (U.ok) s.r++; s.s = U.ok ? 1 : -1 } else s.s = U.ok ? 2 : -1;
+  if (!U.ok) { if (!R.wrong.includes(q)) R.wrong.push(q); if (it.n < 2) R.list.splice(Math.min(R.i + 4, R.list.length), 0, { q, n: it.n + 1 }) }
+  save(); draw(); play(U.ok ? clap : oops); if (!U.ok) whyBox(); else $('nxt').focus({ preventScroll: true });
+}
+const STAR = '<svg class="star" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4l8.6 18 19.4 2.6-14.200 13.700L49.300 58 32 48.500 14.700 58l3.500-19.700L4 24.600 23.400 22z" fill="#ffc629" stroke="#4b1173" stroke-width="3.500" stroke-linejoin="round"/></svg>';
+function after() {
+  const { q } = U, back = R.list[R.i].n;
+  $('after').innerHTML = U.ok
+    ? `<div class="yes" role="status">${STAR}<div><h3>${back ? 'You fixed it!' : U.msg[0]}</h3><p class="ar" style="text-align:left">${back ? 'صلحت غلطتك، ده أحسن من أول مرة!' : U.msg[1]}</p></div><p class="full">${fx(q.why)}</p>${S.ar ? `<p class="full ar">${fx(q.wa)}</p>` : ''}<button class="go full" id="nxt">Next · اللي بعده</button></div>`
+    : `<div class="act"><button class="go" id="nxt">Next · اللي بعده</button><button class="alt" id="again">افتح الـ Why box تاني</button></div>`;
+  $('nxt').onclick = next; if ($('again')) $('again').onclick = whyBox;
+  if (U.ok) $('after').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+const rightText = q => q.t === 'c' ? fx(en(q.d[0])) : q.t === 'f' ? fx(q.q.replace(/\[(.+?)\]/g, '**$1**')) : q.d.map(p => `${fx(p[0])} → <b>${fx(p[1])}</b>`).join('<br>');
+function whyBox() {
+  const { q } = U; let you;
+  if (q.t === 'c') { const o = U.ops[U.sel]; you = fx(en(o)) + (ara(o) ? ` <span dir="rtl" style="display:inline">(${ara(o)})</span>` : '') }
+  else { const a = q.t === 'f' ? U.put.map((p, i) => U.bank[p] === U.ans[i]) : U.pair.map((r, i) => r === i), g = a.filter(Boolean).length; you = `${g} right out of ${a.length}`; if (q.t === 'f') you += ': ' + U.put.map(p => fx(U.bank[p])).join(' , ') }
+  $('dlg').innerHTML = `<div class="wh"><h2 id="dT">Why? · ليه؟</h2><p>${U.msg[0]} <span dir="rtl" style="display:block;text-align:left">${U.msg[1]}</span></p></div><div class="wb">
+  <div class="row you"><span>Your answer · إجابتك</span><strong>${you}</strong></div>
+  <div class="row rt"><span>Right answer · الإجابة الصح</span><strong>${rightText(q)}</strong>${q.t === 'c' && ara(q.d[0]) ? `<p class="ar" style="text-align:left">${ara(q.d[0])}</p>` : ''}</div>
+  <div class="why"><div><p>${fx(q.why)}</p><p class="ar">${fx(q.wa)}</p></div>${sayBtn(q.why)}</div>
+  ${q.tip ? `<div class="tip">Remember: ${fx(q.tip)}</div>` : ''}
+  <button class="go" id="gotIt">I understand · فهمت</button></div>`;
+  $('gotIt').onclick = () => { $('dlg').close(); next() };
+  $('dlg').showModal(); $('dlg').scrollTop = 0;
+}
+function next() { hush(); if (++R.i < R.list.length) { ask(); scrollTo(0, 0) } else end() }
+
+/* ---- end of round ---- */
+function end() {
+  const first = R.list.map((x, i) => x.n ? null : R.res[i]).filter(x => x !== null), g = first.filter(Boolean).length, n = first.length, fixed = R.wrong.filter(q => st(q) > 0).length;
+  $('vEnd').innerHTML = `<div class="ar"><h2 style="font-size:30px">${g === n ? 'كله صح! شغل عالي جدًا يا محمد' : g >= n * .6 ? 'شغل حلو يا محمد!' : 'خلصت الجولة، وده أهم حاجة'}</h2><p class="big" dir="ltr" style="text-align:right">${g} / ${n}</p>
+  <p style="font-size:18px">${R.wrong.length ? `غلطت في ${R.wrong.length}، وصلحت منهم ${fixed}.` : 'ولا غلطة من أول مرة.'}</p></div>
+  ${R.wrong.length ? `<h2 class="ar" style="font-size:22px;margin-top:22px">اللي اتعلمته من أخطائي</h2><ol class="facts" style="margin-top:12px">${R.wrong.map((q, i) => `<li><span class="no">${i + 1}</span><span>${fx(q.why)}</span>${sayBtn(q.why)}${S.ar ? `<span class="ar">${fx(q.wa)}</span>` : ''}</li>`).join('')}</ol>` : ''}
+  <div class="act" style="margin-top:22px;direction:rtl"><button class="go" id="eA">جولة كمان</button><button class="alt" id="eR">شوف نقاط الضعف</button><button class="alt" id="eH">كفاية كده، الرئيسية</button></div>`;
+  $('eA').onclick = R.again; $('eR').onclick = report; $('eH').onclick = home; show('vEnd'); if (g === n) play(clap);
+}
+
+/* ---- weak areas ---- */
+const lvl = p => p === null ? ['لسه', 'var(--line)'] : p < 60 ? ['محتاج شغل', 'var(--no)'] : p < 85 ? ['كويس', 'var(--gold)'] : ['قوي', 'var(--ok)'];
+function report() {
+  const ts = TOPICS.map(t => ({ id: t.id, n: t.ar, e: t.en, ...score(ofT(t.id)), all: ofT(t.id).length }));
+  const ks = Object.entries({ c:'اختار (Choose)', m:'وصّل (Match)', f:'كمّل (Fill)', y:'علّل (Why)' }).map(([k, n]) => ({ k, n, ...score(Q.filter(q => kindOf(q) === k)) }));
+  const weak = ts.filter(t => t.p !== null && t.p < 85).sort((a, b) => a.p - b.p).slice(0, 3), wk = ks.filter(k => k.p !== null && k.p < 85).sort((a, b) => a.p - b.p)[0];
+  const les = Q.filter(q => S.q[q.id] && S.q[q.id].r < S.q[q.id].t).sort((a, b) => st(a) - st(b) || S.q[b.id].a - S.q[a.id].a).slice(0, 12);
+  const row = (x, sub) => { const [l, c] = lvl(x.p); return `<div class="rr"><span>${x.n || x.ar}</span><span class="b"><i style="width:${x.p ?? 0}%;background:${c}"></i></span><em>${x.p === null ? l : `${x.p}% ${l}`}</em></div>` };
+  const rows = TOPICS.map((t, i) => row({ ...ts[i], n: t.ar })).join('');
+  const tried = Object.values(S.q).filter(s => s.t).length, helps = Object.values(S.q).reduce((a, s) => a + s.h, 0);
+  const wn = weak.map(t => T[t.id].ar);
+  $('vRep').innerHTML = `<div class="ar"><h2>نقاط القوة والضعف</h2><p style="color:var(--soft)">النسبة = الإجابات الصح من أول محاولة.</p>
+  <div class="focus"><h2>${!tried ? 'لسه مفيش نتايج' : weak.length ? 'نشتغل على دول الأول' : 'مفيش نقطة ضعف واضحة لحد دلوقتي'}</h2><p>${!tried ? 'حل أول جولة وهنا هيظهر تشتغل على إيه.' : weak.length ? wn.join('، ') + (wk ? `. ونوع السؤال: ${wk.n}.` : '.') : 'كمّل باقي الدروس عشان الصورة تبقى كاملة.'}</p>${weak.length ? '<button class="alt" id="rGo" style="border-color:#2b0b42;margin-top:12px">اتدرب على أضعف درس</button>' : ''}</div></div>
+  <h2 class="ar">الدروس</h2><div class="rl">${rows}</div><h2 class="ar">أنواع الأسئلة</h2><div class="rl">${ks.map(k => row(k)).join('')}</div>
+  ${les.length ? `<h2 class="ar">نقط محتاجة مراجعة</h2><ol class="les" dir="ltr" style="padding:0 0 0 26px">${les.map(q => `<li>${fx(q.why)}${st(q) > 0 ? ' <em dir="rtl">(اتصلحت)</em>' : ''}</li>`).join('')}</ol>` : ''}
+  <div class="act" style="direction:rtl"><button class="go" id="rC">انسخ التقرير لماما</button><button class="alt" id="rH">الرئيسية</button><span id="rM" role="status"></span></div>`;
+  if ($('rGo')) $('rGo').onclick = () => learn(weak[0].id);
+  $('rH').onclick = home;
+  $('rC').onclick = async () => {
+    const plainT = s => s.replace(/\*\*/g, '');
+    const x = `تقرير محمد في العلوم\nجاوب على ${tried} من ${Q.length} سؤال. استخدم المساعدة ${helps} مرة.\n\nالدروس (صح من أول محاولة):\n` + TOPICS.map((t, i) => `- ${t.ar}: ${ts[i].p === null ? 'لسه' : ts[i].p + '% ' + lvl(ts[i].p)[0]}`).join('\n') + '\n\nأنواع الأسئلة:\n' + ks.map(k => `- ${k.n}: ${k.p === null ? 'لسه' : k.p + '%'}`).join('\n') + (weak.length ? `\n\nنشتغل على: ${wn.join('، ')}` : '') + (les.length ? '\n\nنقط للمراجعة:\n' + les.map(q => '- ' + plainT(q.why)).join('\n') : '');
+    try { await navigator.clipboard.writeText(x); $('rM').textContent = 'اتنسخ. ابعته على واتساب.' } catch { $('rM').textContent = 'النسخ مش شغال هنا. صوّر الشاشة.' }
+  };
+  show('vRep');
+}
+$('dlg').addEventListener('cancel', () => hush());
+home();
+}
+</script>
+</body>
+</html>
